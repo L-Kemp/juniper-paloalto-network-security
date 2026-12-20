@@ -82,7 +82,7 @@ After committing the rule, Kali established a TCP connection to Ubuntu, but the 
 I used verbose SSH output to identify where the connection was stopping:
 
 ```bash
-ssh -v -o ConnectTimeout=15 eryops@10.100.120.20
+ssh -v -o ConnectTimeout=15 lab-user@10.100.120.20
 ```
 
 The TCP connection and SSH version exchange succeeded, but the session stalled while waiting for the key exchange reply.
@@ -91,7 +91,7 @@ I tested an alternative key exchange algorithm:
 
 ```bash
 ssh -v -o KexAlgorithms=curve25519-sha256 \
-    -o ConnectTimeout=15 eryops@10.100.120.20
+    -o ConnectTimeout=15 lab-user@10.100.120.20
 ```
 
 This allowed authentication and an interactive SSH session.
@@ -173,7 +173,7 @@ Both tests returned **4 of 4 replies with 0% packet loss**.
 I then repeated the SSH test without specifying an alternative key exchange algorithm:
 
 ```bash
-ssh -v -o ConnectTimeout=15 eryops@10.100.120.20
+ssh -v -o ConnectTimeout=15 lab-user@10.100.120.20
 ```
 
 The default key exchange completed successfully, authentication succeeded, and an interactive SSH session was established.
@@ -396,7 +396,7 @@ All tests passed following the lab cold start, confirming that the previously ob
 I repeated the SSH connection using the default key exchange algorithm.
 
 ```bash
-ssh -v -o ConnectTimeout=15 eryops@10.100.120.20
+ssh -v -o ConnectTimeout=15 lab-user@10.100.120.20
 ```
 
 The connection successfully negotiated:
@@ -418,10 +418,11 @@ echo "$SSH_CONNECTION"
 Output:
 
 ```text
-eryops
-grindzik-dc
+lab-user
+lab-server
 10.100.110.20 48198 10.100.120.20 22
 ```
+*Usernames and hostnames have been anonymized for privacy. Lab addresses and test results remain unchanged.*
 
 After closing the SSH session, I checked the Palo Alto traffic logs:
 
